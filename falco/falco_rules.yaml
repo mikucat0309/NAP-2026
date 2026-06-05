@@ -1,0 +1,13 @@
+- rule: execve_in_container
+  desc: execute new program in container
+  condition: >
+    (evt.type in (execve, execveat))
+    and container.id != host
+    and not proc.aname = "sh"
+    and not proc.name = "sh"
+    and not proc.name = "sshd-auth"
+    and not proc.name = "sshd-session"
+    and not proc.name = "unix_chkpwd"
+  output: >
+    [%container.name] %proc.cmdline
+  priority: WARNING

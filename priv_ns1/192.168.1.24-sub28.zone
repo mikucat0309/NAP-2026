@@ -1,0 +1,6 @@
+$ORIGIN 24-sub28.1.168.192.in-addr.arpa.
+@   3600    SOA ns.24.nasa. admin.24.nasa. 2026032901 10000 2400 604800 1800
+@   3600    NS  ns.24.nasa.
+129 3600    PTR router.24.nasa.
+130 3600    PTR client.24.nasa.
+131 3600    PTR ns.24.nasa.

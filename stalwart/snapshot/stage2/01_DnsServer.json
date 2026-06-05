@@ -1,0 +1,25 @@
+{
+  "@type": "create",
+  "object": "DnsServer",
+  "value": {
+    "dnsserver-b": {
+      "@type": "Tsig",
+      "description": "priv-ns1",
+      "host": "172.16.1.53",
+      "key": {
+        "@type": "Value",
+        "secret": "9/JvFBHz/XXXGJ2ZT4/hiqgcrAb6bZRGL6JwnVgE3MA="
+      },
+      "keyName": "mail",
+      "memberTenantId": null,
+      "pollingInterval": 15000,
+      "port": 53,
+      "propagationDelay": null,
+      "propagationTimeout": 60000,
+      "protocol": "udp",
+      "timeout": 30000,
+      "tsigAlgorithm": "hmac-sha256",
+      "ttl": 300000
+    }
+  }
+}

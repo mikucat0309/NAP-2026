@@ -1,0 +1,78 @@
+{
+  "@type": "create",
+  "object": "Account",
+  "value": {
+    "account-b": {
+      "@type": "User",
+      "aliases": {
+        "0": {
+          "description": null,
+          "domainId": "#domain-c",
+          "enabled": true,
+          "name": "admin"
+        }
+      },
+      "credentials": {
+        "0": {
+          "@type": "Password",
+          "allowedIps": {},
+          "expiresAt": null,
+          "secret": "admin"
+        }
+      },
+      "description": "System administrator",
+      "domainId": "#domain-b",
+      "encryptionAtRest": {
+        "@type": "Disabled"
+      },
+      "locale": "en_US",
+      "memberGroupIds": {},
+      "memberTenantId": null,
+      "name": "admin",
+      "permissions": {
+        "@type": "Inherit"
+      },
+      "quotas": {},
+      "roles": {
+        "@type": "Admin"
+      },
+      "timeZone": null
+    },
+    "account-c": {
+      "@type": "User",
+      "aliases": {
+        "0": {
+          "description": null,
+          "domainId": "#domain-c",
+          "enabled": true,
+          "name": "test"
+        }
+      },
+      "credentials": {
+        "0": {
+          "@type": "Password",
+          "allowedIps": {},
+          "expiresAt": null,
+          "secret": "test"
+        }
+      },
+      "description": null,
+      "domainId": "#domain-b",
+      "encryptionAtRest": {
+        "@type": "Disabled"
+      },
+      "locale": "en_US",
+      "memberGroupIds": {},
+      "memberTenantId": null,
+      "name": "test",
+      "permissions": {
+        "@type": "Inherit"
+      },
+      "quotas": {},
+      "roles": {
+        "@type": "User"
+      },
+      "timeZone": null
+    }
+  }
+}

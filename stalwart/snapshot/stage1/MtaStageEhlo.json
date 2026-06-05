@@ -1,0 +1,18 @@
+{
+  "@type": "update",
+  "object": "MtaStageEhlo",
+  "value": {
+    "rejectNonFqdn": {
+      "else": "false",
+      "match": {}
+    },
+    "require": {
+      "else": "true",
+      "match": {}
+    },
+    "script": {
+      "else": "false",
+      "match": {}
+    }
+  }
+}

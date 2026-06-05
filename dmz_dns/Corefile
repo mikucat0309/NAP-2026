@@ -1,0 +1,38 @@
+24.nasa {
+    view private {
+        expr incidr(client_ip(), '172.16.0.0/16')
+    }
+    forward . 172.16.1.53
+    log
+    errors
+}
+
+24.nasa {
+    forward . 172.16.1.54
+    log
+    errors
+}
+
+0.16.172.in-addr.arpa {
+    view private {
+        expr incidr(client_ip(), '172.16.0.0/16')
+    }
+    forward . 172.16.1.53
+    log
+    errors
+}
+
+1.16.172.in-addr.arpa {
+    view private {
+        expr incidr(client_ip(), '172.16.0.0/16')
+    }
+    forward . 172.16.1.53
+    log
+    errors
+}
+
+24-sub28.1.168.192.in-addr.arpa {
+    forward . 172.16.1.53
+    log
+    errors
+}

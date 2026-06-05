@@ -1,0 +1,14 @@
+{
+  "@type": "update",
+  "object": "SpamSettings",
+  "value": {
+    "enable": false,
+    "greylistFor": null,
+    "scoreDiscard": 0.0,
+    "scoreReject": 0.0,
+    "scoreSpam": 5.0,
+    "spamFilterRulesUrl": "https://github.com/stalwartlabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz",
+    "trustContacts": true,
+    "trustReplies": true
+  }
+}

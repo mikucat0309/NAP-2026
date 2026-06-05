@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+
+services:
+  openldap:
+    image: localhost/openldap
+    build: openldap
+    hostname: 24.nasa
+    networks:
+      default:
+        aliases:
+          - 24.nasa
+    volumes:
+      - ./tls:/tls:ro
+      - ldap_data:/var/lib/openldap/openldap-data
+
+  sssd1:
+    image: localhost/sssd
+    build: sssd
+    cap_add: [DAC_OVERRIDE]
+    volumes:
+      - sssd_sock_1:/var/lib/sss/pipes
+      - ./tls/cert.pem:/etc/sssd/ca.crt:ro
+    depends_on:
+      - openldap
+
+  workstation1:
+    image: localhost/sshd
+    build: sshd
+    pid: "service:sssd1"
+    network_mode: "service:sssd1"
+    cap_add: [CHOWN, FOWNER]
+    volumes:
+      - sssd_sock_1:/var/lib/sss/pipes
+      - home:/u
+    depends_on:
+      - sssd1
+
+  sssd2:
+    image: localhost/sssd
+    build: sssd
+    cap_add: [DAC_OVERRIDE]
+    volumes:
+      - sssd_sock_2:/var/lib/sss/pipes
+      - ./tls/cert.pem:/etc/sssd/ca.crt:ro
+    depends_on:
+      - openldap
+
+  workstation2:
+    image: localhost/sshd
+    build: sshd
+    pid: "service:sssd2"
+    network_mode: "service:sssd2"
+    cap_add: [CHOWN, FOWNER]
+    volumes:
+      - sssd_sock_2:/var/lib/sss/pipes
+      - home:/u
+    depends_on:
+      - sssd2
+
+  home_init:
+    image: docker.io/debian:trixie-slim
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        mkdir -p /u/ta /u/stu
+        chown root:root /u/ta /u/stu
+        chmod 0755 /u/ta /u/stu
+        exec sleep infinity
+    volumes:
+      - home:/u
+    restart: unless-stopped
+
+volumes:
+  home:
+  ldap_data:
+  sssd_sock_1:
+  sssd_sock_2:

@@ -1,0 +1,7 @@
+@include common-auth
+account required pam_sss.so
+password required pam_sss.so
+session required pam_mkhomedir.so skel=/etc/skel umask=0077
+session required pam_sss.so
+session optional pam_loginuid.so
+session optional pam_systemd.so

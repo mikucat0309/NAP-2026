@@ -1,0 +1,17 @@
+$ORIGIN 24.nasa.
+$TTL 60
+@               3600    SOA	private-ns.24.nasa. admin.24.nasa. 2026032901 10000 2400 604800 1800
+@               3600    IN  NS  ns.24.nasa.
+router          A   192.168.1.129
+ns              A   192.168.1.131
+agent           A   192.168.1.129
+internal-agent  A   192.168.1.129
+client          A   192.168.1.130
+@               MX  10 smtp
+mail            MX  10 smtp
+smtp            A   192.168.1.132
+imap            A   192.168.1.133
+@               TXT "v=spf1 ip4:192.168.1.132 ~all"
+mail            TXT "v=spf1 ip4:192.168.1.132 ~all"
+_dmarc          TXT "v=DMARC1; p=quarantined; sp=quarantined; aspf=r; adkim=r; rua=mailto:dmarc-report-rua@24.nasa"
+_dmarc.mail     TXT "v=DMARC1; p=quarantined; sp=quarantined; aspf=r; adkim=r; rua=mailto:dmarc-report-rua@24.nasa"

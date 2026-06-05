@@ -1,0 +1,7 @@
+$ORIGIN 0.16.172.in-addr.arpa.
+$TTL 60
+@   3600    SOA private-ns.24.nasa. admin.24.nasa. 2026032901 10000 2400 604800 1800
+@   3600    NS  private-ns.24.nasa.
+123 PTR agent.24.nasa.
+254 PTR router.24.nasa.
+53  PTR ns.24.nasa.

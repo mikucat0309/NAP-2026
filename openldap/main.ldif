@@ -1,0 +1,109 @@
+dn: dc=24,dc=nasa
+objectClass: dcObject
+objectClass: organization
+o: 24.nasa
+dc: 24
+
+dn: ou=People,dc=24,dc=nasa
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Group,dc=24,dc=nasa
+objectClass: organizationalUnit
+ou: Group
+
+dn: ou=Ppolicy,dc=24,dc=nasa
+objectClass: organizationalUnit
+ou: Ppolicy
+
+dn: ou=SUDOers,dc=24,dc=nasa
+objectClass: organizationalUnit
+ou: SUDOers
+
+dn: ou=Fortune,dc=24,dc=nasa
+objectClass: organizationalUnit
+ou: Fortune
+
+dn: cn=ta,ou=Group,dc=24,dc=nasa
+objectClass: posixGroup
+cn: ta
+gidNumber: 10000
+memberUid: generalta
+memberUid: mailta
+
+dn: cn=stu,ou=Group,dc=24,dc=nasa
+objectClass: posixGroup
+cn: stu
+gidNumber: 20000
+memberUid: stu
+
+dn: uid=generalta,ou=People,dc=24,dc=nasa
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+uid: generalta
+cn: General TA
+sn: generalta
+uidNumber: 10000
+gidNumber: 10000
+homeDirectory: /u/ta/generalta
+loginShell: /bin/bash
+mail: generalta@24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: {SSHA}mFpxWqmRS75j1TVz510t/RFkV4T6n9WV
+
+dn: uid=mailta,ou=People,dc=24,dc=nasa
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+uid: mailta
+cn: Mail TA
+sn: mailta
+uidNumber: 10001
+gidNumber: 10000
+homeDirectory: /u/ta/mailta
+loginShell: /bin/bash
+mail: mailta@24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: {SSHA}mFpxWqmRS75j1TVz510t/RFkV4T6n9WV
+
+dn: uid=stu,ou=People,dc=24,dc=nasa
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+uid: stu
+cn: Student
+sn: stu
+uidNumber: 20000
+gidNumber: 20000
+homeDirectory: /u/stu/stu
+loginShell: /bin/bash
+mail: stu@24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: {SSHA}mFpxWqmRS75j1TVz510t/RFkV4T6n9WV
+
+dn: cn=defaults,ou=SUDOers,dc=24,dc=nasa
+objectClass: sudoRole
+cn: defaults
+sudoOption: !env_reset
+
+dn: cn=ta,ou=SUDOers,dc=24,dc=nasa
+objectClass: sudoRole
+cn: ta
+sudoUser: %ta
+sudoHost: ALL
+sudoCommand: ALL
+sudoOrder: 1
+
+dn: cn=stu,ou=SUDOers,dc=24,dc=nasa
+objectClass: sudoRole
+cn: stu
+sudoUser: %stu
+sudoHost: ALL
+sudoCommand: /usr/bin/ls
+sudoOrder: 2
+
+dn: cn=hello,ou=Fortune,dc=24,dc=nasa
+objectClass: fortune
+cn: hello
+fortuneText: Welcome to 24.nasa

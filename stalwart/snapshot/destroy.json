@@ -1,0 +1,36 @@
+{
+  "@type": "destroy",
+  "object": "SieveSystemScript"
+}
+{
+  "@type": "destroy",
+  "object": "MtaInboundThrottle"
+}
+{
+  "@type": "destroy",
+  "object": "NetworkListener"
+}
+{
+  "@type": "destroy",
+  "object": "DnsServer"
+}
+{
+  "@type": "destroy",
+  "object": "Directory"
+}
+{
+  "@type": "destroy",
+  "object": "MailingList"
+}
+{
+  "@type": "destroy",
+  "object": "Account"
+}
+{
+  "@type": "destroy",
+  "object": "MtaTlsStrategy"
+}
+{
+  "@type": "destroy",
+  "object": "Certificate"
+}

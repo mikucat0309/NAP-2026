@@ -1,0 +1,24 @@
+{
+  "@type": "create",
+  "object": "MtaHook",
+  "value": {
+    "mtahook-a": {
+      "allowInvalidCerts": true,
+      "enable": {
+        "else": "true",
+        "match": {}
+      },
+      "httpAuth": {
+        "@type": "Unauthenticated"
+      },
+      "httpHeaders": {},
+      "maxResponseSize": 52428800,
+      "stages": {
+        "data": true
+      },
+      "tempFailOnError": true,
+      "timeout": 5000,
+      "url": "http://127.0.0.1:8000"
+    }
+  }
+}

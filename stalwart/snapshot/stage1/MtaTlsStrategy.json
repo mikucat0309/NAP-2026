@@ -1,0 +1,36 @@
+{
+  "@type": "create",
+  "object": "MtaTlsStrategy",
+  "value": {
+    "mtatlsstrategy-a": {
+      "allowInvalidCerts": true,
+      "dane": "disable",
+      "description": null,
+      "mtaSts": "disable",
+      "mtaStsTimeout": 300000,
+      "name": "insecure",
+      "startTls": "disable",
+      "tlsTimeout": 180000
+    },
+    "mtatlsstrategy-b": {
+      "allowInvalidCerts": true,
+      "dane": "optional",
+      "description": "Allow invalid TLS certificates",
+      "mtaSts": "optional",
+      "mtaStsTimeout": 300000,
+      "name": "invalid-tls",
+      "startTls": "optional",
+      "tlsTimeout": 180000
+    },
+    "mtatlsstrategy-c": {
+      "allowInvalidCerts": false,
+      "dane": "optional",
+      "description": "Default TLS settings",
+      "mtaSts": "optional",
+      "mtaStsTimeout": 300000,
+      "name": "default",
+      "startTls": "optional",
+      "tlsTimeout": 180000
+    }
+  }
+}
