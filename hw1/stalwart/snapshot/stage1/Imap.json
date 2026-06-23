@@ -1,0 +1,17 @@
+{
+  "@type": "update",
+  "object": "Imap",
+  "value": {
+    "allowPlainTextAuth": true,
+    "maxAuthFailures": 100,
+    "maxConcurrent": 16,
+    "maxRequestRate": {
+      "count": 2000,
+      "period": 60000
+    },
+    "maxRequestSize": 52428800,
+    "timeoutAnonymous": 60000,
+    "timeoutAuthenticated": 1800000,
+    "timeoutIdle": 1800000
+  }
+}

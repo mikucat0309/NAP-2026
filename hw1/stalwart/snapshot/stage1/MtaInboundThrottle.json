@@ -1,0 +1,37 @@
+{
+  "@type": "create",
+  "object": "MtaInboundThrottle",
+  "value": {
+    "mtainboundthrottle-a": {
+      "description": "Sender IP throttle",
+      "enable": true,
+      "key": {
+        "remoteIp": true
+      },
+      "match": {
+        "else": "true",
+        "match": {}
+      },
+      "rate": {
+        "count": 100,
+        "period": 1000
+      }
+    },
+    "mtainboundthrottle-b": {
+      "description": "Sender address to recipient throttle",
+      "enable": true,
+      "key": {
+        "rcpt": true,
+        "senderDomain": true
+      },
+      "match": {
+        "else": "true",
+        "match": {}
+      },
+      "rate": {
+        "count": 100,
+        "period": 1000
+      }
+    }
+  }
+}

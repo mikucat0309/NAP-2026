@@ -1,0 +1,17 @@
+dn: cn=stalwart,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: stalwart
+olcAttributeTypes: ( 2.25.156103429153732117865347485076300460531.1
+  NAME 'mailAlias'
+  DESC 'Stalwart mail alias address'
+  EQUALITY caseIgnoreIA5Match
+  SUBSTR caseIgnoreIA5SubstringsMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{256}
+  )
+olcObjectClasses: ( 2.25.156103429153732117865347485076300460531.2
+  NAME 'StalwartUser'
+  DESC 'Stalwart mail user'
+  SUP top
+  AUXILIARY
+  MAY mailAlias
+  )

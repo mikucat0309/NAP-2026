@@ -1,0 +1,28 @@
+{
+  "@type": "update",
+  "object": "MtaStageAuth",
+  "value": {
+    "maxFailures": {
+      "else": "30",
+      "match": {}
+    },
+    "mustMatchSender": {
+      "else": "true",
+      "match": {}
+    },
+    "require": {
+      "else": "false",
+      "match": {}
+    },
+    "saslMechanisms": {
+      "else": "[plain, login, oauthbearer, xoauth2]",
+      "match": {
+        "0": { "if": "local_port != 25 && !is_tls", "then": "false" }
+      }
+    },
+    "waitOnFail": {
+      "else": "5s",
+      "match": {}
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "@type": "update",
+  "object": "Authentication",
+  "value": {
+    "directoryId": "#directory-a"
+  }
+}

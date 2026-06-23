@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://www.knot-resolver.cz/documentation/v6.2.0/_static/config.schema.json
+
+network:
+  listen:
+    - interface:
+        - 0.0.0.0
+
+forward:
+  - subtree:
+      - nasa
+      - 168.192.in-addr.arpa
+    servers:
+      - 192.168.255.1
+    options:
+      authoritative: true
+      dnssec: true
+  - subtree:
+      - _domainkey.mail.24.nasa
+      - _domainkey.24.nasa
+    servers:
+      - 172.16.1.54
+    options:
+      authoritative: true
+      dnssec: false
+  - subtree:
+      - 24.nasa
+      - 0.16.172.in-addr.arpa
+      - 1.16.172.in-addr.arpa
+    servers:
+      - 172.16.0.53
+    options:
+      authoritative: true
+      dnssec: true
+  - subtree: .
+    servers: [1.1.1.1]
+
+dnssec:
+  trust-anchors-files:
+    - read-only: true
+      file: /etc/knot-resolver/trust-anchors/root
+    - read-only: true
+      file: /etc/knot-resolver/trust-anchors/nasa
+    - read-only: true
+      file: /etc/knot-resolver/trust-anchors/192.168

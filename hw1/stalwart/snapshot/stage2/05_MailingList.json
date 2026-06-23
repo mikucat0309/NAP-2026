@@ -1,0 +1,24 @@
+{
+  "@type": "create",
+  "object": "MailingList",
+  "value": {
+    "mailinglist-b": {
+      "aliases": {
+        "0": {
+          "description": null,
+          "domainId": "#domain-c",
+          "enabled": true,
+          "name": "local_users"
+        }
+      },
+      "description": null,
+      "domainId": "#domain-b",
+      "memberTenantId": null,
+      "name": "local_users",
+      "recipients": {
+        "admin@mail.24.nasa": true,
+        "test@mail.24.nasa": true
+      }
+    }
+  }
+}

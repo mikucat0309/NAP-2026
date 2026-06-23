@@ -1,0 +1,98 @@
+{
+  "@type": "create",
+  "object": "Domain",
+  "value": {
+    "domain-b": {
+      "aliases": {},
+      "allowRelaying": false,
+      "catchAllAddress": null,
+      "certificateManagement": {
+        "@type": "Manual"
+      },
+      "description": null,
+      "directoryId": "#directory-a",
+      "dkimManagement": {
+        "@type": "Automatic",
+        "algorithms": {
+          "Dkim1RsaSha256": true
+        },
+        "deleteAfter": 2592000000,
+        "retireAfter": 604800000,
+        "rotateAfter": 7776000000,
+        "selectorTemplate": "2026-na"
+      },
+      "dnsManagement": {
+        "@type": "Automatic",
+        "dnsServerId": "#dnsserver-b",
+        "origin": "24.nasa",
+        "publishRecords": {
+          "autoConfig": true,
+          "autoConfigLegacy": true,
+          "autoDiscover": true,
+          "caa": true,
+          "dkim": true,
+          "dmarc": false,
+          "mtaSts": true,
+          "mx": false,
+          "spf": false,
+          "srv": true,
+          "tlsRpt": true
+        }
+      },
+      "isEnabled": true,
+      "logo": null,
+      "memberTenantId": null,
+      "name": "mail.24.nasa",
+      "reportAddressUri": null,
+      "subAddressing": {
+        "@type": "Enabled"
+      }
+    },
+    "domain-c": {
+      "aliases": {},
+      "allowRelaying": false,
+      "catchAllAddress": null,
+      "certificateManagement": {
+        "@type": "Manual"
+      },
+      "description": null,
+      "directoryId": "#directory-a",
+      "dkimManagement": {
+        "@type": "Automatic",
+        "algorithms": {
+          "Dkim1RsaSha256": true
+        },
+        "deleteAfter": 2592000000,
+        "retireAfter": 604800000,
+        "rotateAfter": 7776000000,
+        "selectorTemplate": "2026-na"
+      },
+      "dnsManagement": {
+        "@type": "Automatic",
+        "dnsServerId": "#dnsserver-b",
+        "origin": "24.nasa",
+        "publishRecords": {
+          "autoConfig": true,
+          "autoConfigLegacy": true,
+          "autoDiscover": true,
+          "caa": true,
+          "dkim": true,
+          "dmarc": false,
+          "mtaSts": true,
+          "mx": false,
+          "spf": false,
+          "srv": true,
+          "tlsRpt": true
+        }
+      },
+      "isEnabled": true,
+      "logo": null,
+      "memberTenantId": null,
+      "name": "24.nasa",
+      "reportAddressUri": null,
+      "subAddressing": {
+        "@type": "Enabled"
+      }
+    }
+  }
+}

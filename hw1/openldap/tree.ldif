@@ -1,0 +1,26 @@
+version: 1
+
+dn: ${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: organization
+${LDAP_INIT_ORG_COMPUTED_ATTRS}
+
+dn: ou=People,${LDAP_INIT_ORG_DN}
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Group,${LDAP_INIT_ORG_DN}
+objectClass: organizationalUnit
+ou: Group
+
+dn: ou=Ppolicy,${LDAP_INIT_ORG_DN}
+objectClass: organizationalUnit
+ou: Ppolicy
+
+dn: ou=SUDOers,${LDAP_INIT_ORG_DN}
+objectClass: organizationalUnit
+ou: SUDOers
+
+dn: ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: organizationalUnit
+ou: Fortune

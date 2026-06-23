@@ -1,0 +1,391 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+
+x-init: &x-init
+  image: localhost/tools
+  build: tools
+  entrypoint: ["/bin/sh", "-c"]
+  init: true
+  cap_add:
+    - NET_ADMIN
+  depends_on:
+    - router
+
+x-dmz-init: &x-dmz-init
+  <<: *x-init
+  command:
+    - |
+      set -e
+      ip route replace default via 172.16.0.254 dev eth0
+      exec sleep infinity
+
+x-priv-init: &x-priv-init
+  <<: *x-init
+  command:
+    - |
+      set -e
+      ip route replace default via 172.16.1.254 dev eth0
+      exec sleep infinity
+
+services:
+  router:
+    image: localhost/tools
+    build: tools
+    entrypoint: ["/bin/sh", "-c"]
+    init: true
+    command:
+      - |
+        set -e
+
+        iptables -F
+
+        iptables -t nat -A PREROUTING -p tcp --dport 10002 -j DNAT \
+            --to-destination 172.16.1.123:2222
+        iptables -t nat -A PREROUTING -p tcp --dport 10001 -j DNAT \
+            --to-destination 172.16.0.123:2222
+
+        iptables -A INPUT -p icmp -j ACCEPT
+        iptables -A INPUT -m conntrack --ctstate ESTABLISHED -j ACCEPT
+        # SSH connections from Router to both Agents should be allowed
+        iptables -A INPUT -s 172.16.0.0/16 -p tcp --dport 22 -j ACCEPT
+        # SSH connections from VPN zone to Router should be rejected
+        iptables -A INPUT -s 192.168.0.0/16 -p tcp --dport 22 -j DROP
+        iptables -A INPUT -j ACCEPT
+
+        iptables -A FORWARD -p icmp -j ACCEPT
+        iptables -A FORWARD -m conntrack --ctstate ESTABLISHED -j ACCEPT
+        iptables -A FORWARD -m conntrack --ctstate DNAT -j ACCEPT
+        # DMZ to Private zone should be allowed for 53 port
+        iptables -A FORWARD -s 172.16.0.0/24 -d 172.16.1.0/24 -p tcp --dport 53 -j ACCEPT
+        iptables -A FORWARD -s 172.16.0.0/24 -d 172.16.1.0/24 -p udp --dport 53 -j ACCEPT
+        iptables -A FORWARD -s 172.16.0.0/24 -d 172.16.1.0/24 -p tcp --dport 389 -j ACCEPT
+        iptables -A FORWARD -s 172.16.0.0/24 -d 172.16.1.0/24 -p tcp --dport 636 -j ACCEPT
+        # DMZ to Private zone should be allowed for 55688 port
+        iptables -A FORWARD -s 172.16.0.0/24 -d 172.16.1.0/24 -p tcp --dport 55688 -j ACCEPT
+        # all connections from other zones to Private zone should be rejected
+        iptables -A FORWARD ! -s 172.16.1.0/24 -d 172.16.1.0/24 -j DROP
+        # DNS connections from Private zone to OJ NS should be allowed
+        iptables -A FORWARD -s 172.16.1.0/24 -d 192.168.255.0/24 -p udp --dport 53 -j ACCEPT
+        iptables -A FORWARD -s 172.16.1.0/24 -d 192.168.255.0/24 -p tcp --dport 53 -j ACCEPT
+        # all connections from Private zone to VPN zone should be rejected
+        iptables -A FORWARD -s 172.16.1.0/24 -d 192.168.0.0/16 -j DROP
+        iptables -A FORWARD -j ACCEPT
+
+        iptables -A OUTPUT -j ACCEPT
+
+        iptables -t nat -A POSTROUTING -s 172.16.1.0/24 ! -d 172.16.0.0/16 -j MASQUERADE
+
+        wg-quick up /etc/wireguard/router.conf
+
+        exec /usr/sbin/sshd -D
+    volumes:
+      - ./wireguard:/etc/wireguard:ro
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.254
+      priv_net:
+        ipv4_address: 172.16.1.254
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+
+  dmz_agent_init:
+    <<: *x-dmz-init
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.123
+
+  dmz_agent:
+    image: nap-agent:latest
+    network_mode: "service:dmz_agent_init"
+
+  dmz_dns_init:
+    <<: *x-dmz-init
+    command:
+      - |
+        set -e
+        ip route replace default via 172.16.0.254 dev eth0
+        wg-quick up /etc/wireguard/dmzdns.conf
+        exec sleep infinity
+    volumes:
+      - ./wireguard:/etc/wireguard:ro
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.53
+
+  dmz_dns:
+    image: docker.io/coredns/coredns:1.14.2
+    working_dir: /app
+    volumes:
+      - ./dmz_dns:/app:ro
+    network_mode: "service:dmz_dns_init"
+
+  priv_agent_init:
+    <<: *x-priv-init
+    networks:
+      priv_net:
+        ipv4_address: 172.16.1.123
+
+  priv_agent:
+    image: nap-agent:latest
+    network_mode: "service:priv_agent_init"
+
+  priv_ns1_init:
+    <<: *x-priv-init
+    networks:
+      priv_net:
+        ipv4_address: 172.16.1.53
+
+  priv_ns1:
+    image: docker.io/cznic/knot:v3.5.3
+    command: ["knotd"]
+    volumes:
+      - priv_ns1_storage:/storage
+      - priv_ns1_rundir:/rundir
+      - ./priv_ns1:/config
+      - ./tls:/tls:ro
+    network_mode: "service:priv_ns1_init"
+    depends_on:
+      - priv_ns1_init
+
+  priv_ns2_init:
+    <<: *x-priv-init
+    networks:
+      priv_net:
+        ipv4_address: 172.16.1.54
+
+  priv_ns2:
+    image: docker.io/cznic/knot:v3.5.3
+    command: ["knotd"]
+    volumes:
+      - priv_ns2_storage:/storage
+      - priv_ns2_rundir:/rundir
+      - ./priv_ns2:/config
+      - ./tls:/tls:ro
+    network_mode: "service:priv_ns2_init"
+    depends_on:
+      - priv_ns2_init
+
+  priv_dns_init:
+    <<: *x-priv-init
+    networks:
+      priv_net:
+        ipv4_address: 172.16.1.153
+
+  priv_dns:
+    image: docker.io/cznic/knot-resolver:v6.2.0
+    volumes:
+      - priv_dns_cache:/var/cache/knot-resolver
+      - ./priv_dns:/etc/knot-resolver:ro
+    network_mode: "service:priv_dns_init"
+    depends_on:
+      - priv_dns_init
+
+  stalwart_init:
+    <<: *x-priv-init
+    command:
+      - |
+        set -e
+        ip route replace default via 172.16.0.254 dev eth0
+
+        mkdir -p /etc/iproute2
+        cat <<EOF >>/etc/iproute2/rt_tables
+        100 smtp
+        200 imap
+        EOF
+
+        wg-quick up /etc/wireguard/smtp.conf
+        ip route add 192.168.0.0/16 dev smtp table smtp
+        ip route add default dev smtp table smtp
+        ip rule add from 192.168.1.132 table smtp
+
+        wg-quick up /etc/wireguard/imap.conf
+        ip route add 192.168.0.0/16 dev imap table imap
+        ip route add default dev imap table imap
+        ip rule add from 192.168.1.133 table imap
+
+        exec sleep infinity
+    volumes:
+      - ./wireguard:/etc/wireguard:ro
+      - ./resolv.conf:/etc/resolv.conf:ro
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.20
+
+  stalwart:
+    image: stalwart:0.16.9-nasa
+    environment:
+      STALWART_RECOVERY_ADMIN: "radmin:admin"
+      # STALWART_RECOVERY_MODE: "1"
+    volumes:
+      - stalwart_data:/var/lib/stalwart
+      - stalwart_config:/etc/stalwart
+      - ./tls:/tls:ro
+      - ./resolv.conf:/etc/resolv.conf:ro
+    network_mode: "service:stalwart_init"
+    depends_on:
+      - stalwart_init
+      - priv_dns
+      - openldap
+
+  stalwart_api:
+    image: localhost/stalwart-api
+    build: stalwart_api
+    environment:
+      STALWART_API_TOKEN: ""
+      STALWART_DOMAIN: "${STU_ID}.nasa"
+    volumes:
+      - stalwart_data:/var/lib/stalwart
+      - stalwart_config:/etc/stalwart
+      - ./tls:/tls:ro
+    network_mode: "service:stalwart_init"
+    depends_on:
+      - stalwart_init
+
+  openldap_init:
+    <<: *x-priv-init
+    networks:
+      priv_net:
+        ipv4_address: 172.16.1.139
+
+  openldap:
+    image: localhost/openldap
+    build: ./openldap
+    environment:
+      LDAP_INIT_ORG_DN: 'dc=${STU_ID},dc=nasa'
+      LDAP_INIT_ADMIN_GROUP_DN: 'cn=ldap-admins,ou=Group,dc=${STU_ID},dc=nasa'
+      LDAP_INIT_ROOT_USER_DN: 'uid=admin,dc=${STU_ID},dc=nasa'
+      LDAP_INIT_ROOT_USER_PW: 'password'
+      LDAP_BACKUP_TIME: ''
+      LDAP_TLS_CERT_FILE: /tls/cert.pem
+      LDAP_TLS_KEY_FILE: /tls/key.pem
+      LDAP_INIT_PPOLICY_DEFAULT_DN: 'cn=DefaultPasswordPolicy,ou=Ppolicy,dc=${STU_ID},dc=nasa'
+      LDAP_INIT_PASSWORD_RESET_GROUP_DN: 'cn=ldap-password-reset,ou=Group,dc=${STU_ID},dc=nasa'
+    volumes:
+      - openldap_config:/etc/ldap/slapd.d
+      - openldap_data:/var/lib/ldap
+      - ./openldap/tree.ldif:/opt/ldifs/init_org_tree.ldif:ro
+      - ./openldap/entries.ldif:/opt/ldifs/init_org_entries.ldif:ro
+      - ./openldap/ppolicy.ldif:/opt/ldifs/init_org_ppolicy.ldif:ro
+      - ./openldap/init_mdb_acls.ldif:/opt/ldifs/init_mdb_acls.ldif:ro
+      - ./openldap/init_mdb_indexes.ldif:/opt/ldifs/init_mdb_indexes.ldif:ro
+      - ./tls:/tls:ro
+    network_mode: "service:openldap_init"
+
+  sssd_init:
+    <<: *x-dmz-init
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.86
+
+  sssd:
+    image: localhost/sssd
+    build: sssd
+    network_mode: "service:sssd_init"
+    volumes:
+      - sssd_socket:/var/lib/sss/pipes
+    depends_on:
+      - openldap
+
+  home_init:
+    image: docker.io/alpine:3.23
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - mkdir -p /u/ta /u/stu
+    volumes:
+      - home:/u
+
+  sshd1_init:
+    <<: *x-dmz-init
+    command:
+      - |
+        set -e
+        ip route replace default via 172.16.0.254 dev eth0
+        wg-quick up /etc/wireguard/work1.conf
+        exec sleep infinity
+    volumes:
+      - ./wireguard:/etc/wireguard:ro
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.87
+
+  sshd1:
+    image: localhost/sshd
+    build: sshd
+    network_mode: "service:sshd1_init"
+    pid: "service:sssd"
+    volumes:
+      - sssd_socket:/var/lib/sss/pipes
+      - home:/u
+    depends_on:
+      - sssd
+      - home_init
+
+  sshd2_init:
+    <<: *x-dmz-init
+    command:
+      - |
+        set -e
+        ip route replace default via 172.16.0.254 dev eth0
+        wg-quick up /etc/wireguard/work2.conf
+        exec sleep infinity
+    volumes:
+      - ./wireguard:/etc/wireguard:ro
+    networks:
+      dmz_net:
+        ipv4_address: 172.16.0.88
+
+  sshd2:
+    image: localhost/sshd
+    build: sshd
+    network_mode: "service:sshd2_init"
+    pid: "service:sssd"
+    volumes:
+      - sssd_socket:/var/lib/sss/pipes
+      - home:/u
+      - ./sshd/sshd2_config:/etc/ssh/sshd_config:ro
+    depends_on:
+      - sssd
+      - home_init
+
+  falco:
+    image: docker.io/falcosecurity/falco:0.44.1
+    volumes:
+      - /sys/kernel/tracing:/sys/kernel/tracing:ro
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - /proc:/host/proc:ro
+      - /etc:/host/etc:ro
+      - ./falco/falco.main.yaml:/etc/falco/falco.yaml:ro
+      - ./falco/falco_rules.yaml:/etc/falco/falco_rules.yaml:ro
+    privileged: true
+    pid: host
+
+volumes:
+  priv_ns1_storage:
+  priv_ns1_rundir:
+  priv_ns2_storage:
+  priv_ns2_rundir:
+  priv_dns_cache:
+  stalwart_data:
+  stalwart_config:
+  openldap_data:
+  openldap_config:
+  sssd_socket:
+  home:
+
+networks:
+  dmz_net:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.0.0/24
+          gateway: 172.16.0.1
+
+  priv_net:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.1.0/24
+          gateway: 172.16.1.1

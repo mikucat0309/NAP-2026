@@ -1,0 +1,14 @@
+- rule: execve_in_container
+  desc: execute new command in agents
+  priority: WARNING
+  condition: >
+    (evt.type in (execve, execveat))
+    and container.id != host
+    and not proc.aname = "sh"
+    and not proc.name = "sh"
+    and not proc.name = "sshd-auth"
+    and not proc.name = "sshd-session"
+    and not proc.name = "unix_chkpwd"
+    and not proc.name = "sss_ssh_authorizedkeys"
+    and container.name in (hw1-dmz_agent-1, hw1-priv_agent-1, hw1-sshd1-1, hw1-sshd2-1)
+  output: '[%container.name] %proc.cmdline'

@@ -1,0 +1,16 @@
+{
+  "@type": "create",
+  "object": "Certificate",
+  "value": {
+    "certificate-b": {
+      "certificate": {
+        "@type": "File",
+        "filePath": "/tls/cert.pem"
+      },
+      "privateKey": {
+        "@type": "File",
+        "filePath": "/tls/key.pem"
+      }
+    }
+  }
+}

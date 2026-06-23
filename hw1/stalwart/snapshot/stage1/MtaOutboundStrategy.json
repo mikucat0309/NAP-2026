@@ -1,0 +1,40 @@
+{
+  "@type": "update",
+  "object": "MtaOutboundStrategy",
+  "value": {
+    "connection": {
+      "else": "'default'",
+      "match": {}
+    },
+    "route": {
+      "else": "'mx'",
+      "match": {
+        "0": {
+          "if": "is_local_domain(rcpt_domain)",
+          "then": "'local'"
+        }
+      }
+    },
+    "schedule": {
+      "else": "'remote'",
+      "match": {
+        "0": {
+          "if": "is_local_domain(rcpt_domain)",
+          "then": "'local'"
+        },
+        "1": {
+          "if": "source == 'dsn'",
+          "then": "'dsn'"
+        },
+        "2": {
+          "if": "source == 'report'",
+          "then": "'report'"
+        }
+      }
+    },
+    "tls": {
+      "else": "'insecure'",
+      "match": {}
+    }
+  }
+}

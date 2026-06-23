@@ -1,0 +1,34 @@
+{
+  "@type": "create",
+  "object": "Directory",
+  "value": {
+    "directory-a": {
+      "@type": "Ldap",
+      "attrSecretChanged": { "pwdChangeTime": true },
+      "memberTenantId": null,
+      "attrEmailAlias": { "mailAlias": true },
+      "bindAuthentication": true,
+      "baseDn": "dc=24,dc=nasa",
+      "filterLogin": "(|(&(objectClass=inetOrgPerson)(mail=?))(&(objectClass=inetOrgPerson)(mail=?@24.nasa)))",
+      "bindDn": "uid=admin,dc=24,dc=nasa",
+      "attrDescription": { "description": true },
+      "attrEmail": { "mail": true },
+      "poolTimeoutCreate": 30000,
+      "poolTimeoutRecycle": 30000,
+      "poolTimeoutWait": 30000,
+      "poolMaxConnections": 10,
+      "url": "ldaps://ldap.24.nasa",
+      "useTls": true,
+      "bindSecret": { "@type": "Value", "secret": "password" },
+      "attrClass": { "objectClass": true },
+      "description": "LDAP",
+      "allowInvalidCerts": true,
+      "attrMemberOf": { "memberOf": true },
+      "filterMailbox": "(|(&(objectClass=inetOrgPerson)(|(mail=?)(mailAlias=?)(mail={local}@24.nasa)(mail={local}@mail.24.nasa)))(&(objectClass=groupOfUniqueNames)(|(mail=?)(mailAlias=?)(mail={local}@24.nasa)(mail={local}@mail.24.nasa))))",
+      "groupClass": "groupOfUniqueNames",
+      "attrSecret": { "userPassword": true },
+      "timeout": 3000,
+      "filterMemberOf": "(&(objectClass=groupOfUniqueNames)(member=?))"
+    }
+  }
+}

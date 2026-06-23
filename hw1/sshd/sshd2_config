@@ -1,0 +1,4 @@
+AuthorizedKeysCommand /usr/bin/sss_ssh_authorizedkeys
+AuthorizedKeysCommandUser root
+UsePAM yes
+AllowGroups ta

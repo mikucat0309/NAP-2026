@@ -1,0 +1,14 @@
+{
+  "@type": "update",
+  "object": "Authentication",
+  "value": {
+    "directoryId": null,
+    "maxApiKeys": 5,
+    "maxAppPasswords": 5,
+    "passwordDefaultExpiry": null,
+    "passwordHashAlgorithm": "argon2id",
+    "passwordMaxLength": 128,
+    "passwordMinLength": 2,
+    "passwordMinStrength": "zero"
+  }
+}

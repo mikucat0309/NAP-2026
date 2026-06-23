@@ -1,0 +1,12 @@
+{
+  "@type": "update",
+  "object": "MtaStageRcpt",
+  "value": {
+    "rewrite": {
+      "match": {
+        "0": {"if": "is_local_domain(rcpt_domain) & matches('^(.+)@mail\\.24\\.nasa$', rcpt)", "then": "$1 + '@24.nasa'"}
+      },
+      "else": "false"
+    }
+  }
+}

@@ -1,0 +1,2559 @@
+version: 1
+
+dn: cn=ta,ou=Group,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: posixGroup
+cn: ta
+gidNumber: 10000
+memberUid: generalta
+memberUid: mailta
+
+dn: cn=stu,ou=Group,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: posixGroup
+cn: stu
+gidNumber: 20000
+memberUid: stu
+
+dn: cn=ldap-admins,ou=Group,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: ldap-admins
+uniqueMember: uid=generalta,ou=People,${LDAP_INIT_ORG_DN}
+uniqueMember: uid=mailta,ou=People,${LDAP_INIT_ORG_DN}
+
+dn: cn=ldap-password-reset,ou=Group,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: ldap-password-reset
+uniqueMember: uid=generalta,ou=People,${LDAP_INIT_ORG_DN}
+
+dn: cn=totp-params,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: device
+objectClass: oathTOTPParams
+cn: totp-params
+oathOTPLength: 6
+oathHMACAlgorithm: 1.2.840.113549.2.7
+oathTOTPTimeStepPeriod: 60
+
+dn: uid=generalta,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+objectClass: oathTOTPUser
+uid: generalta
+cn: General TA
+sn: generalta
+uidNumber: 10000
+gidNumber: 10000
+homeDirectory: /u/ta/generalta
+loginShell: /bin/bash
+mail: generalta@24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: {SSHA}3vM3lh/2z8p8LvRK9aQ2ofPa+uVtGRM5
+oathTOTPToken: cn=totp-generalta,ou=People,${LDAP_INIT_ORG_DN}
+
+dn: cn=totp-generalta,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: device
+objectClass: oathTOTPToken
+cn: totp-generalta
+oathSecret:: vREQIm9+3ddla2xgfHyHlHShCv4=
+oathTOTPParams: cn=totp-params,ou=People,${LDAP_INIT_ORG_DN}
+
+dn: uid=mailta,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+uid: mailta
+cn: Mail TA
+sn: mailta
+uidNumber: 10001
+gidNumber: 10000
+homeDirectory: /u/ta/mailta
+loginShell: /bin/bash
+mail: mailta@24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: {SSHA}3vM3lh/2z8p8LvRK9aQ2ofPa+uVtGRM5
+
+dn: uid=admin,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+objectClass: StalwartUser
+uid: admin
+cn: Mail Administrator
+sn: admin
+uidNumber: 10002
+gidNumber: 10000
+homeDirectory: /u/ta/admin
+loginShell: /bin/bash
+mail: admin@24.nasa
+mailAlias: admin@mail.24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: admin
+
+dn: uid=test,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+objectClass: StalwartUser
+uid: test
+cn: Mail Tester
+sn: test
+uidNumber: 10002
+gidNumber: 10000
+homeDirectory: /u/ta/test
+loginShell: /bin/bash
+mail: test@24.nasa
+mailAlias: test@mail.24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: test
+
+dn: uid=stu,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: ldapPublicKey
+objectClass: oathTOTPUser
+uid: stu
+cn: Student
+sn: stu
+uidNumber: 20000
+gidNumber: 20000
+homeDirectory: /u/stu/stu
+loginShell: /bin/bash
+mail: stu@24.nasa
+sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUa1AsYerXm5/QVrTZ7QxtkcCUfuXopO04xu2hOBxNY 2026 NAP
+userPassword: {SSHA}3vM3lh/2z8p8LvRK9aQ2ofPa+uVtGRM5
+oathTOTPToken: cn=totp-stu,ou=People,${LDAP_INIT_ORG_DN}
+
+dn: cn=totp-stu,ou=People,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: device
+objectClass: oathTOTPToken
+cn: totp-stu
+oathSecret:: vREQIm9+3ddla2xgfHyHlHShCv4=
+oathTOTPParams: cn=totp-params,ou=People,${LDAP_INIT_ORG_DN}
+
+dn: cn=ta-sudo,ou=SUDOers,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: sudoRole
+cn: ta-sudo
+sudoUser: %ta
+sudoHost: ALL
+sudoCommand: ALL
+
+dn: cn=stu-sudo,ou=SUDOers,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: sudoRole
+cn: stu-sudo
+sudoUser: %stu
+sudoHost: ALL
+sudoCommand: /usr/bin/ls
+
+
+dn: cn=fortune-7,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-7
+id: 7
+author: Gandhi
+description: Happiness is when what you think, what you say, and what you do are in harmony.
+
+dn: cn=fortune-14,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-14
+id: 14
+author: Rosalyn S.Yalow
+description: The excitement of learning separates youth from old age. As long as you're learning, you're not old.
+
+dn: cn=fortune-240,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-240
+id: 240
+author: Theodor Seuss Geisel
+description: When spider webs unite they can tie up a lion.
+
+dn: cn=fortune-61,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-61
+id: 61
+author: Lyman Abbott
+description: Patience is passion tamed.
+
+dn: cn=fortune-86,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-86
+id: 86
+author: Chuck Palahniuk - Fight Club
+description: Guys, what would you wish you'd done before you died?
+
+dn: cn=fortune-29,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-29
+id: 29
+author: Richard Kline
+description: Confidence is preparation. Everything else is beyond your control.
+
+dn: cn=fortune-248,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-248
+id: 248
+author: Chinese Proverb
+description: Tell me and I'll forget; show me and I may remember; involve me and I'll understand.
+
+dn: cn=fortune-51,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-51
+id: 51
+author: Albert Einstein
+description: Imagination is more important than knowledge. For knowledge is limited to all we now know and understand, while imagination embraces the entire world, and all there ever will be to know and understand.
+
+dn: cn=fortune-81,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-81
+id: 81
+author: Chuck Palahniuk - Fight Club
+description: Is that what a real man is supposed to look like? (narrator, while looking at a Calvin Klein-esque ad on the bus)
+
+dn: cn=fortune-198,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-198
+id: 198
+author: Charles Swindoll
+description: We are all faced with a series of great opportunities brilliantly disguised as impossible situations.
+
+dn: cn=fortune-300,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-300
+id: 300
+author: Robert J. Collier
+description: Start where you are. Distant fields always look greener, but opportunity lies right where you are. Take advantage of every opportunity of service.
+
+dn: cn=fortune-52,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-52
+id: 52
+author: Jim Rohn
+description: Give whatever you are doing and whoever you are with the gift of your attention.
+
+dn: cn=fortune-155,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-155
+id: 155
+author: Betty Smith
+description: Look at everything as though you were seeing it either for the first or last time
+
+dn: cn=fortune-286,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-286
+id: 286
+author: Alan Alda
+description: Laugh at yourself, but don't ever aim your doubt at yourself. Be bold. When you embark for strange places, don't leave any of yourself safely on shore. Have the nerve to go into unexplored territory.
+
+dn: cn=fortune-22,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-22
+id: 22
+author: Charles F. Kettering
+description: Problems are the price of progress.
+
+dn: cn=fortune-225,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-225
+id: 225
+author: Alan Cohen
+description: Appreciation...acknowledges the presence of good wherever you shine the light of your thankful thoughts.
+
+dn: cn=fortune-47,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-47
+id: 47
+author: Mary Engelbreit
+description: If you don't like something change it; if you can't change it, change the way you think about it.
+
+dn: cn=fortune-216,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-216
+id: 216
+author: Ralph Waldo Emerson
+description: Life has meaning only if one barters it day by day for something other than itself.
+
+dn: cn=fortune-178,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-178
+id: 178
+author: Eric Schaub
+description: It is in the shelter of each other that the people live.
+
+dn: cn=fortune-56,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-56
+id: 56
+author: Albert Einstein
+description: The intuitive mind is a sacred gift and the rational mind is a faithful servant. We have created a society that honors the servant and has forgotten the gift.
+
+dn: cn=fortune-143,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-143
+id: 143
+author: Benjamin Franklin
+description: Life's tragedy is that we get old too soon and wise too late.
+
+dn: cn=fortune-211,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-211
+id: 211
+author: Don Marquis
+description: We are all in the same boat in a stormy sea, and we owe each other a terrible loyalty.
+
+dn: cn=fortune-268,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-268
+id: 268
+author: Harriet Beecher Stowe
+description: When you get in a tight place and everything goes against you, till it seems as though you could not hold on a minute longer, never give up then, for that is just the place and time that the tide will turn.
+
+dn: cn=fortune-105,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-105
+id: 105
+author: Tom Robbins
+description: Stay committed in your decisions, but stay flexible in your approach.
+
+dn: cn=fortune-282,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-282
+id: 282
+author: Ralph Marston
+description: The keys to patience are acceptance and faith. Accept things as they are, and look realistically at the world around you. Have faith in yourself and in the direction you have chosen.
+
+dn: cn=fortune-110,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-110
+id: 110
+author: Niels Bohr
+description: An expert is a person who has made all the mistakes that can be made in a very narrow field.
+
+dn: cn=fortune-19,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-19
+id: 19
+author: Albert Camus
+description: Don't walk in front of me; I may not follow. Don't walk behind me; I may not lead. Just walk beside me and be my friend.
+
+dn: cn=fortune-132,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-132
+id: 132
+author: Benjamin Franklin
+description: By failing to prepare, you are preparing to fail.
+
+dn: cn=fortune-234,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-234
+id: 234
+author: Wayne Muller
+description: Within sorrow is grace. When we come close to those things that break us down, we touch those things that also break us open. And in that breaking open, we uncover our true nature.
+
+dn: cn=fortune-5,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-5
+id: 5
+author: Plato
+description: Be kind, for everyone you meet is fighting a hard battle.
+
+dn: cn=fortune-98,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-98
+id: 98
+author: Jack Kornfield
+description: Have respect for yourself, and patience and compassion. With these, you can handle anything.
+
+dn: cn=fortune-71,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-71
+id: 71
+author: Chuck Palahniuk - Fight Club
+description: You're not your job. You're not how much money you have in the bank.  You're not the car you drive. You're not the contents of your wallet.  You're not your fucking khakis. You're the all-singing, all-dancing crap of the world.
+
+dn: cn=fortune-28,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-28
+id: 28
+author: Bassho
+description: Nothing in the cry of cicadas suggests they are about to die.
+
+dn: cn=fortune-237,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-237
+id: 237
+author: Plutarch
+description: A mind is a fire to be kindled, not a vessel to be filled.
+
+dn: cn=fortune-232,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-232
+id: 232
+author: Flavia Weedn
+description: If one dream should fall and break into a thousand pieces, never be afraid to pick one of those pieces up and begin again.
+
+dn: cn=fortune-241,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-241
+id: 241
+author: African Proverb
+description: .
+
+dn: cn=fortune-109,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-109
+id: 109
+author: Bruce Lee
+description: Be formless, shapeless -- like water.
+
+dn: cn=fortune-127,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-127
+id: 127
+author: Denis Waitley
+description: There is only one big risk you should avoid at all costs, and that is the risk of doing nothing.
+
+dn: cn=fortune-122,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-122
+id: 122
+author: Nietzsche
+description: Faith as an imperative is a veto against science -- in praxi, it means lies at any price.
+
+dn: cn=fortune-31,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-31
+id: 31
+author: Spencer Johnson
+description: Integrity is telling myself the truth. And honesty is telling the truth to other people.
+
+dn: cn=fortune-33,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-33
+id: 33
+author: Shakespeare
+description: Meet the first beginnings. Look to the budding mischief before it has time to ripen to maturity.
+
+dn: cn=fortune-277,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-277
+id: 277
+author: Frank Byrnes
+description: Respect is love in plain clothes.
+
+dn: cn=fortune-245,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-245
+id: 245
+author: James Allen
+description: Above all be of single aim; have a legitimate and useful purpose, and devote yourself unreservedly to it.
+
+dn: cn=fortune-255,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-255
+id: 255
+author: Paulo Coelho
+description: By sharing something, I realized that I'm not alone, that there are a lot of people that share with me the same preoccupations, the same ideas, the same ideals, and the same quest for a meaning for this life.
+
+dn: cn=fortune-173,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-173
+id: 173
+author: Roger Staubach
+description: There are no traffic jams along the extra mile.
+
+dn: cn=fortune-2,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-2
+id: 2
+author: Michelangelo
+description: The greater danger for most of us lies not in setting our aim too high and falling short; but in setting our aim too low, and achieving our mark.
+
+dn: cn=fortune-193,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-193
+id: 193
+author: Franklin D. Roosevelt
+description: Just go out there and do what you've got to do.
+
+dn: cn=fortune-53,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-53
+id: 53
+author: Miguel Ruiz
+description: When you are immune to the opinions and actions of others, you won't be the victim of needless suffering.
+
+dn: cn=fortune-267,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-267
+id: 267
+author: Nancy Coey
+description: When work, commitment, and pleasure all become one and you reach that deep well where passion lives, nothing is impossible.
+
+dn: cn=fortune-13,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-13
+id: 13
+author: Albert Einstein
+description: Logic will get you from A to B. Imagination will take you everywhere.
+
+dn: cn=fortune-231,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-231
+id: 231
+author:: QW5hw69zIE5pbg==
+description: And the day came when the risk to remain tight in a bud was more painful than the risk it took to blossom.
+
+dn: cn=fortune-247,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-247
+id: 247
+author: Lloyd Alexander
+description: We learn more by looking for the answer to a question and not finding it than we do from learning the answer itself.
+
+dn: cn=fortune-27,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-27
+id: 27
+author: Brian Tracy
+description: You can only grow if you're willing to feel awkward and uncomfortable when you try something new.
+
+dn: cn=fortune-46,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-46
+id: 46
+author: Buddha
+description: Your work is to discover your world and then with all your heart give yourself to it.
+
+dn: cn=fortune-223,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-223
+id: 223
+author: Pope John XXIII
+description: Consult not your fears but your hopes and your dreams. Think not about your frustrations, but about your unfulfilled potential. Concern yourself not with what you tried and failed in, but with what it is still possible for you to do.
+
+dn: cn=fortune-224,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-224
+id: 224
+author: Ashley Smith
+description: Life is full of beauty. Notice it. Notice the bumble bee, the small child, and the smiling faces. Smell the rain, and feel the wind. Live your life to the fullest potential, and fight for your dreams.
+
+dn: cn=fortune-30,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-30
+id: 30
+author: Dalai Lama
+description: Happiness is not something ready made. It comes from your own actions.
+
+dn: cn=fortune-278,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-278
+id: 278
+author: Bill Bradley
+description: Respect your fellow human being, treat them fairly, disagree with them honestly, enjoy their friendship, explore your thoughts about one another candidly, work together for a common goal and help one another achieve it.
+
+dn: cn=fortune-25,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-25
+id: 25
+author: Brandi Snyder
+description: To the world you may be just one person, but to one person, you may be the world.
+
+dn: cn=fortune-113,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-113
+id: 113
+author: Plutarch
+description: The whole life of a man is but a point in time; let us enjoy it.
+
+dn: cn=fortune-106,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-106
+id: 106
+author: Richard Feynman
+description: I don't know what's the matter with people: they don't learn by understanding, they learn by some other way -- by rote or something. Their knowledge is so fragile!
+
+dn: cn=fortune-135,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-135
+id: 135
+author: Benjamin Franklin
+description: Never confuse motion with action.
+
+dn: cn=fortune-291,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-291
+id: 291
+author: Washington Irving
+description: A kind heart is a fountain of gladness, making everything in its vicinity freshen into smiles.
+
+dn: cn=fortune-121,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-121
+id: 121
+author: Byron Katie
+description: Would you rather be right or free?
+
+dn: cn=fortune-230,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-230
+id: 230
+author: Josie Bisset
+description: Dreams come in a size too big so that we may grow into them.
+
+dn: cn=fortune-42,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-42
+id: 42
+author: Henry Chester
+description: Enthusiasm is the greatest asset in the world. It beats money, power, and influence.
+
+dn: cn=fortune-186,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-186
+id: 186
+author: E. Joseph Cossman
+description: The greatest power is often simple patience.
+
+dn: cn=fortune-295,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-295
+id: 295
+author: Jeffery Bryant
+description: Parents, teach your children to express themselves. Teach them to be in touch with their emotions, to speak honestly to people, and to maintain integrity and stick by their principles in all they do. This is perhaps the highest morality you can instill.
+
+dn: cn=fortune-136,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-136
+id: 136
+author: Benjamin Franklin
+description: Do not fear mistakes. You will know failure. Continue to reach out.
+
+dn: cn=fortune-144,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-144
+id: 144
+author: Bob Dylan
+description: If you don't underestimate me, I won't underestimate you.
+
+dn: cn=fortune-150,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-150
+id: 150
+author: Karen Maezen Miller
+description: Happiness is simple. Everything we do to find it is complicated.
+
+dn: cn=fortune-79,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-79
+id: 79
+author: Chuck Palahniuk - Fight Club
+description: We are all part of the same compost heap. (talking about consumerism)
+
+dn: cn=fortune-272,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-272
+id: 272
+author: Lou Austin
+description: You are here for a purpose. There is no duplicate of you in the whole wide world. There never has been, there never will be. You were brought here now to fill a certain need. Take time to think that over.
+
+dn: cn=fortune-235,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-235
+id: 235
+author: Stedman Graham
+description: When you have a sense of your own identity and a vision of where you want to go in your life, you then have the basis for reaching out to the world and going after your dreams for a better life.
+
+dn: cn=fortune-10,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-10
+id: 10
+author: Buddha
+description: You, yourself, as much as anybody in the entire universe, deserve your love and affection.
+
+dn: cn=fortune-34,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-34
+id: 34
+author: Gandhi
+description: As human beings, our greatness lies not so much in being able to remake the world, that is the myth of the atomic age -- as in being able to remake ourselves.
+
+dn: cn=fortune-233,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-233
+id: 233
+author: William Hazlitt
+description: Gracefulness has been defined to be the outward expression of the inward harmony of the soul.
+
+dn: cn=fortune-185,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-185
+id: 185
+author: Ralph Waldo Emmerson
+description: Adopt the pace of nature: her secret is patience.
+
+dn: cn=fortune-271,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-271
+id: 271
+author: Don Williams Jr.
+description: The road of life twists and turns and no two directions are ever the same. Yet our lessons come from the journey, not the destination.
+
+dn: cn=fortune-75,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-75
+id: 75
+author: Chuck Palahniuk - Fight Club
+description: Do you know what a duvet is?...It's a blanket. Just a blanket.  Now why do guys like you and me know what a duvet is?  Is this essential to our survival, in the hunter-gatherer sense of the word? No. What are we then?...We are consumers. We're the byproducts of a lifestyle obsession.
+
+dn: cn=fortune-116,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-116
+id: 116
+author: Dr. David Schwartz
+description: When you believe something can be done, really believe, your mind will find ways to do it.
+
+dn: cn=fortune-111,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-111
+id: 111
+author: Thich Nhat Hanh
+description: There is no way to happiness, happiness is the way.
+
+dn: cn=fortune-161,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-161
+id: 161
+author: Chinese Proverb
+description: Tension is who you think you should be. Relaxation is who you are.
+
+dn: cn=fortune-221,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-221
+id: 221
+author: Arthur H. Stainback
+description: The value of compassion cannot be over-emphasized. Anyone can criticize. It takes a true believer to be compassionate. No greater burden can be borne by an individual than to know no one cares or understands.
+
+dn: cn=fortune-108,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-108
+id: 108
+author: Walt Disney
+description: When you're curious, you find lots of interesting things to do.
+
+dn: cn=fortune-250,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-250
+id: 250
+author: Albert Einstein
+description: Only a life lived for others is worth living.
+
+dn: cn=fortune-196,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-196
+id: 196
+author: Henry Ward Beecher
+description: No amount of ability is of the slightest avail without honor.
+
+dn: cn=fortune-43,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-43
+id: 43
+author: Swedish Proverb
+description: The best place to find a helping hand is at the end of your own arm.
+
+dn: cn=fortune-151,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-151
+id: 151
+author: Chinese Proverb
+description: The journey is the reward.
+
+dn: cn=fortune-36,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-36
+id: 36
+author: Jesse Jackson
+description: Never look down on anybody unless you're helping him up.
+
+dn: cn=fortune-263,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-263
+id: 263
+author: Jose Ortega y Gasset
+description: Life means to have something definite to do, a mission to fulfilled and in the measure in which we avoid setting our life to something, we make it empty. Human life, by its very nature, has to be dedicated to something.
+
+dn: cn=fortune-153,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-153
+id: 153
+author: Oscar Wilde
+description: Be yourself; everyone else is already taken.
+
+dn: cn=fortune-133,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-133
+id: 133
+author: Benjamin Franklin
+description: When you're finished changing, you're finished.
+
+dn: cn=fortune-158,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-158
+id: 158
+author: Eli Khamarov
+description: The best things in life are unexpected, because there were no expectations.
+
+dn: cn=fortune-16,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-16
+id: 16
+author: Chinese Proverb
+description: He who deliberates fully before taking a step will spend his entire life on one leg.
+
+dn: cn=fortune-66,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-66
+id: 66
+author: Wayne Dyer
+description: What other people think of me is none of my business.
+
+dn: cn=fortune-192,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-192
+id: 192
+author: Fredrick Faber
+description: There are souls in this world which have the gift of finding joy everywhere and of leaving it behind them when they go.
+
+dn: cn=fortune-82,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-82
+id: 82
+author: Chuck Palahniuk - Fight Club
+description: Fuck what you know. You need to forget about what you know, that's your problem. Forget about what you think you know about life, about friendship, and especially about you and me.
+
+dn: cn=fortune-294,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-294
+id: 294
+author: John D. MacDonald
+description: Integrity is not a conditional word. It doesn't blow in the wind or change with the weather. It is your inner image of yourself, and if you look in there and see a man who won't cheat, then you know he never will.
+
+dn: cn=fortune-209,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-209
+id: 209
+author: Thomas Jefferson
+description: Work is either fun or drudgery. It depends on your attitude. I like fun.
+
+dn: cn=fortune-175,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-175
+id: 175
+author: Jim Rohn
+description: Water continually dropping will wear hard rocks hollow.
+
+dn: cn=fortune-270,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-270
+id: 270
+author: Pamela Vaull Starr
+description: Reach high, for stars lie hidden in your soul. Dream deep, for every dream precedes the goal.
+
+dn: cn=fortune-210,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-210
+id: 210
+author: Colleen C. Barrett
+description: All the so-called "secrets of success" will not work unless you do.
+
+dn: cn=fortune-171,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-171
+id: 171
+author: Martin Luther King, Jr.
+description: Consider the postage stamp: its usefulness consists in the ability to stick to one thing till it gets there.
+
+dn: cn=fortune-134,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-134
+id: 134
+author: Benjamin Franklin
+description: All mankind is divided into three classes: those that are immovable, those that are movable, and those that move.
+
+dn: cn=fortune-3,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-3
+id: 3
+author: Gerry Spence
+description: I would rather have a mind opened by wonder than one closed by belief.
+
+dn: cn=fortune-222,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-222
+id: 222
+author: Frederick Buechner
+description: Compassion is sometimes the fatal capacity for feeling what it is like to live inside somebody else's skin. It is the knowledge that there can never really be any peace and joy for me until there is peace and joy finally for you too.
+
+dn: cn=fortune-83,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-83
+id: 83
+author: Chuck Palahniuk - Fight Club
+description: Hitting bottom isn't a weekend retreat. It's not a goddamn seminar.  Stop trying to control everything and just let go! LET GO!
+
+dn: cn=fortune-207,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-207
+id: 207
+author: Mary Engelbreit
+description: Open your heart -- open it wide; someone is standing outside.
+
+dn: cn=fortune-220,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-220
+id: 220
+author: Indian Proverb
+description: No one's head aches when he is comforting another.
+
+dn: cn=fortune-243,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-243
+id: 243
+author: Ross Parmenter
+description: My belief is that personal freedom cannot grow beyond personal responsibility. The more people that learn to be fully accountable for their lives, the more freedom each of us can enjoy and the more fulfilling all of our lives will be.
+
+dn: cn=fortune-104,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-104
+id: 104
+author: Richard Feynman
+description: Everything we know is only some kind of approximation.
+
+dn: cn=fortune-1,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-1
+id: 1
+author: Richard Feynman
+description: The first principle is that you must not fool yourself -- and you are the easiest person to fool.
+
+dn: cn=fortune-64,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-64
+id: 64
+author: Refus Global
+description: All of them, those in power, and those who want the power, would pamper us, if we agreed to overlook their crookedness by wilfully restricting our activities.
+
+dn: cn=fortune-80,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-80
+id: 80
+author: Chuck Palahniuk - Fight Club
+description: How embarrassing...a house full of condiments and no food. (a synecdoche for modern consumer driven life)
+
+dn: cn=fortune-275,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-275
+id: 275
+author: Debbie Coulter
+description: Dream your dream. Follow your heart. Imagine. Listen to the wind. Drink sunsets. Be free. Let the wonder never cease. Believe. Wish on EVERY star. Create adventure. Be Kind.
+
+dn: cn=fortune-288,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-288
+id: 288
+author: Henry Ward Beecher
+description: Hold yourself responsible for a higher standard than anybody else expects of you, never excuse yourself.
+
+dn: cn=fortune-45,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-45
+id: 45
+author:: U8OpYmFzdGllbi1Sb2NoIE5pY29sYXMgRGUgQ2hhbWZvcnQ=
+description: Pleasure can be supported by an illusion; but happiness rests upon truth.
+
+dn: cn=fortune-120,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-120
+id: 120
+author: Nietzsche
+description: Everyone who has ever built anywhere a "new heaven" first found the power thereto in his own hell
+
+dn: cn=fortune-65,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-65
+id: 65
+author: Wayne Dyer
+description: When you live on a round planet, there's no choosing sides.
+
+dn: cn=fortune-284,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-284
+id: 284
+author: Earl Gray Stevens
+description: Confidence, like art, never comes from having all the answers; it comes from being open to all the questions.
+
+dn: cn=fortune-54,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-54
+id: 54
+author: https://twitter.com/#!/GodlessAtheist
+description: Tip: When deciding on defense or education spending ask yourself how many terrorist do you see in a day compared to how many fucking idiots
+
+dn: cn=fortune-23,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-23
+id: 23
+author: Mahatma Gandhi
+description: Strength does not come from physical capacity. It comes from an indomitable will.
+
+dn: cn=fortune-170,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-170
+id: 170
+author: Ferdinand Foch
+description: The most powerful weapon on earth is the human soul on fire.
+
+dn: cn=fortune-99,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-99
+id: 99
+author: Oscar Wilde
+description: The smallest act of kindness is worth more than the grandest intention.
+
+dn: cn=fortune-163,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-163
+id: 163
+author: Mark Messier
+description: The only pressure I'm under is the pressure I've put on myself.
+
+dn: cn=fortune-112,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-112
+id: 112
+author: John Allen Paulos
+description: Uncertainty is the only certainty there is, and knowing how to live with insecurity is the only security.
+
+dn: cn=fortune-85,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-85
+id: 85
+author: Chuck Palahniuk - Fight Club
+description: Only after disaster can we be resurrected.
+
+dn: cn=fortune-253,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-253
+id: 253
+author: Lyndon B. Johnson
+description: As man draws nearer to the stars, why should he not also draw nearer to his neighbor?
+
+dn: cn=fortune-59,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-59
+id: 59
+author: Horace
+description: Begin, be bold, and venture to be wise.
+
+dn: cn=fortune-203,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-203
+id: 203
+author: Carlos Casteneda
+description: Once you choose hope, anything's possible.
+
+dn: cn=fortune-97,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-97
+id: 97
+author: Charles de Montesquieu
+description: To become truly great, one has to stand with people, not above them.
+
+dn: cn=fortune-239,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-239
+id: 239
+author: Wanda Hope Carter
+description: Take control of your destiny. Believe in yourself. Ignore those who try to discourage you. Avoid negative sources, people, places, things and habits. Don't give up and don't give in.
+
+dn: cn=fortune-50,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-50
+id: 50
+author: Joan Borysenko
+description: Every day brings a choice: to practice stress or to practice peace.
+
+dn: cn=fortune-129,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-129
+id: 129
+author: Aristotle
+description: Happiness depends upon ourselves.
+
+dn: cn=fortune-93,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-93
+id: 93
+author: Chuck Palahniuk - Fight Club
+description: If you are reading this then this warning is for you.  Every word you read of this useless fine print is another second off your life. Don't you have other things to do? Is your life so empty that you honestly can't think of a better way to spend these moments? Or are you so impressed with authority that you give respect and credence to all that claim it? Do you read everything you're supposed to read? Do you think every thing you're supposed to think? Buy what you're told to want? Get out of your apartment. Meet a member of the opposite sex. Stop the excessive shopping and masturbation. Quit your job. Start a fight. Prove you're alive. If you don't claim your humanity you will become a statistic. You have been warned.
+
+dn: cn=fortune-157,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-157
+id: 157
+author: Lao Tzu
+description: If you realize that you have enough, you are truly rich.
+
+dn: cn=fortune-195,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-195
+id: 195
+author: Gamaliel Bradford
+description: In great matters men show themselves as they wish to be seen; in small matters, as they are.
+
+dn: cn=fortune-281,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-281
+id: 281
+author: Harriet Tubman
+description: Every great dream begins with a dreamer. Always remember, you have within you the strength, the patience, and the passion to reach for the stars to change the world.
+
+dn: cn=fortune-191,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-191
+id: 191
+author: Jean de La Fontaine
+description: The heart may be broken, and the soul remain unshaken.
+
+dn: cn=fortune-37,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-37
+id: 37
+author: Harry Kemp
+description: The poor man is not he who is without a cent, but he who is without a dream.
+
+dn: cn=fortune-62,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-62
+id: 62
+author: Leo Tolstoy
+description: The two most powerful warriors are patience and time.
+
+dn: cn=fortune-299,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-299
+id: 299
+author: Anthony Robbins
+description: Live life fully while you're here. Experience everything. Take care of yourself and your friends. Have fun, be crazy, be weird. Go out and screw up! You're going to anyway, so you might as well enjoy the process. Take the opportunity to learn from your mistakes: find the cause of your problem and eliminate it. Don't try to be perfect; just be an excellent example of being human.
+
+dn: cn=fortune-197,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-197
+id: 197
+author: Andrew Carnegie
+description: Better keep yourself clean and bright. You are the window through which you must see the world.
+
+dn: cn=fortune-182,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-182
+id: 182
+author: Zora Neale Hurst
+description: Love makes your soul crawl out from its hiding place.
+
+dn: cn=fortune-63,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-63
+id: 63
+author: Henry David Thoreau
+description: Aim above morality. Be not simply good, be good for something.
+
+dn: cn=fortune-114,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-114
+id: 114
+author: George Bernard Shaw
+description: The possibilities are numerous once we decide to act and not react.
+
+dn: cn=fortune-147,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-147
+id: 147
+author: Arnold H. Glasgow
+description: Make your life a mission, not an intermission.
+
+dn: cn=fortune-293,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-293
+id: 293
+author: W. Clement Stone
+description: Have the courage to say no. Have the courage to face the truth. Do the right thing because it is right. These are the magic keys to living your life with integrity.
+
+dn: cn=fortune-107,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-107
+id: 107
+author: Richard Feynman
+description: Some people say, 'How can you live without knowing?' I do not know what they mean. I always live without knowing. That is easy. How you get to know is what I want to know.
+
+dn: cn=fortune-32,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-32
+id: 32
+author: Benjamin Franklin
+description: Well done is better than well said.
+
+dn: cn=fortune-12,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-12
+id: 12
+author: Shirley MacLaine
+description: Fear makes strangers of those who would be friends.
+
+dn: cn=fortune-74,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-74
+id: 74
+author: Chuck Palahniuk - Fight Club
+description: The liberator who destroyed my property has realigned my perceptions.
+
+dn: cn=fortune-146,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-146
+id: 146
+author: Edgar Z. Friedenberg
+description: What we must decide is how we are valuable rather than how valuable we are.
+
+dn: cn=fortune-48,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-48
+id: 48
+author: Thich Nhat Hanh
+description: Because of your smile, you make life more beautiful.
+
+dn: cn=fortune-76,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-76
+id: 76
+author: Chuck Palahniuk - Fight Club
+description: We're consumers. We are byproducts of a lifestyle obsession.  Murder, crime, poverty, these things don't concern me.  What concerns me are celebrity magazines, television with 500 channels, some guy's name on my underwear. Rogaine, Viagra, Olestra...Fuck Martha Stewart. Martha's polishing the brass on the Titanic. It's all going down, man. So fuck off with your sofa units and Strinne green stripe patterns.
+
+dn: cn=fortune-119,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-119
+id: 119
+author: Chinese Proverb
+description: A wise man makes his own decisions; an ignorant man follows public opinion.
+
+dn: cn=fortune-90,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-90
+id: 90
+author: Chuck Palahniuk - Fight Club
+description: God Damn! We just had a near-life experience, fellas. (suggesting that most experiences are, by nature, dead)
+
+dn: cn=fortune-213,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-213
+id: 213
+author: Theodore Roosevelt
+description: It is better to be faithful than famous.
+
+dn: cn=fortune-166,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-166
+id: 166
+author: B. B. King
+description: The beautiful thing about learning is that no one can take it away from you.
+
+dn: cn=fortune-180,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-180
+id: 180
+author: Charlie Brown
+description: For happiness is anyone and anything at all that's loved by you.
+
+dn: cn=fortune-73,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-73
+id: 73
+author: Chuck Palahniuk - Fight Club
+description: Fuck off with your sofa units and string green stripe patterns,  I say never be complete, I say stop being perfect,  I say let...lets evolve, let the chips fall where they may.
+
+dn: cn=fortune-20,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-20
+id: 20
+author: Jean-Paul Sartre
+description: Freedom is what you do with what's been done to you.
+
+dn: cn=fortune-125,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-125
+id: 125
+author: Anne Morrow Lindbergh
+description: Only in growth, reform, and change, paradoxically enough, is true security to be found.
+
+dn: cn=fortune-139,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-139
+id: 139
+author: Benjamin Franklin
+description: Diligence is the mother of good luck.
+
+dn: cn=fortune-138,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-138
+id: 138
+author: Benjamin Franklin
+description: Be at war with your vices, at peace with your neighbors, and let every new year find you a better man.
+
+dn: cn=fortune-283,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-283
+id: 283
+author:: RWxpc2FiZXRoIEvDvGJsZXItUm9zcw==
+description: People are like stained-glass windows. They sparkle and shine when the sun is out, but when the darkness sets in their true beauty is revealed only if there is light from within.
+
+dn: cn=fortune-266,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-266
+id: 266
+author: G. K. Chesterton
+description: To love means loving the unlovable. To forgive means pardoning the unpardonable. Faith means believing the unbelievable. Hope means hoping when everything seems hopeless.
+
+dn: cn=fortune-215,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-215
+id: 215
+author: Elizabeth Gilbert
+description: To sit patiently with a yearning that has not yet been fulfilled, and to trust that, that fulfillment will come, is quite possibly one of the most powerful "magic skills" that human beings are capable of. It has been noted by almost every ancient wisdom tradition.
+
+dn: cn=fortune-262,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-262
+id: 262
+author: Gail Devers
+description: Keep your dreams alive. Understand to achieve anything requires faith and belief in yourself, vision, hard work, determination, and dedication. Remember all things are possible for those who believe.
+
+dn: cn=fortune-228,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-228
+id: 228
+author: Frank Tyger
+description: Be a good listener. Your ears will never get you in trouble.
+
+dn: cn=fortune-165,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-165
+id: 165
+author: B. F. Skinner
+description: We shouldn't teach great books; we should teach a love of reading.
+
+dn: cn=fortune-87,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-87
+id: 87
+author: Chuck Palahniuk - Fight Club
+description: Tomorrow will be the most beautiful day of Raymond K. Hessel's life. His breakfast will taste better than any meal you and I have ever tasted. (after Raymond Hessel faces death but lives)
+
+dn: cn=fortune-137,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-137
+id: 137
+author: Benjamin Franklin
+description: To succeed, jump as quickly at opportunities as you do at conclusions.
+
+dn: cn=fortune-89,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-89
+id: 89
+author: Chuck Palahniuk - Fight Club
+description: And the eighth and final rule: if this is your first time at Fight Club, you have to fight. (talking about Fight Club)
+
+dn: cn=fortune-208,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-208
+id: 208
+author: Anonymous
+description: Strive to be first: first to nod, first to smile, first to compliment, and first to forgive.
+
+dn: cn=fortune-69,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-69
+id: 69
+author: Chuck Palahniuk - Fight Club
+description: The things you own end up owning you.
+
+dn: cn=fortune-38,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-38
+id: 38
+author: Gandhi
+description: The weak can never forgive. Forgiveness is the attribute of the strong.
+
+dn: cn=fortune-212,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-212
+id: 212
+author: Louisa May Alcott
+description: The best things in life are never rationed. Friendship, loyalty, love, do not require coupons.
+
+dn: cn=fortune-297,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-297
+id: 297
+author: Charles F. Kettering
+description: There will always be a frontier where there is an open mind and a willing hand.
+
+dn: cn=fortune-160,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-160
+id: 160
+author: Jon Kabat-Zinn
+description: Until you stop breathing, there's more right with you than wrong with you.
+
+dn: cn=fortune-177,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-177
+id: 177
+author: Marcus Aurelius Antoninus
+description: It takes two wings to fly.
+
+dn: cn=fortune-219,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-219
+id: 219
+author: Pema Chodron
+description: When you begin to touch your heart or let your heart be touched, you begin to discover that it's bottomless, that it doesn't have any resolution, that this heart is huge, vast, and limitless. You begin to discover how much warmth and gentleness is there, as well as how much space.
+
+dn: cn=fortune-174,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-174
+id: 174
+author: Anonymous
+description: The difference between try and triumph is a little umph.
+
+dn: cn=fortune-205,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-205
+id: 205
+author: Anne Lamott
+description: Hope begins in the dark, the stubborn hope that if you just show up and try to do the right thing, the dawn will come. You wait and watch and work: you don't give up.
+
+dn: cn=fortune-162,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-162
+id: 162
+author: Terry Prachett
+description: Go on, prove me wrong. Destroy the fabric of the universe. See if I care.
+
+dn: cn=fortune-117,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-117
+id: 117
+author: Shunryu Suzuki
+description: Our way to practice is one step at a time, one breath at a time.
+
+dn: cn=fortune-269,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-269
+id: 269
+author: Zig Ziglar
+description: It was character that got us out of bed, commitment that moved us into action, and discipline that enabled us to follow through.
+
+dn: cn=fortune-96,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-96
+id: 96
+author: Antoine de Saint-Exupery
+description: Perfection is finally attained not when there is no longer anything to add but when there is no longer anything to take away, when a body has been stripped down to its nakedness.
+
+dn: cn=fortune-199,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-199
+id: 199
+author: Mary Anne Radmacher
+description: Live with intention. Walk to the edge. Listen hard. Practice wellness. Play with abandon. Laugh. Choose with no regret. Appreciate your friends. Continue to learn. Do what you love. Live as if this is all there is.
+
+dn: cn=fortune-95,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-95
+id: 95
+author: Samuel Johnson
+description: The natural flights of the human mind are not from pleasure to pleasure but from hope to hope.
+
+dn: cn=fortune-264,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-264
+id: 264
+author: Dr. Thomas Dooley
+description: Dedicate some of your life to others. Your dedication will not be a sacrifice. It will be an exhilarating experience because it is an intense effort applied toward a meaningful end.
+
+dn: cn=fortune-292,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-292
+id: 292
+author: George Santayana
+description: Our character...is an omen of our destiny, and the more integrity we have and keep, the simpler and nobler that destiny is likely to be.
+
+dn: cn=fortune-236,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-236
+id: 236
+author: Father Andre
+description: What ever beauty may be, it has for its basis order, and for its essence unity.
+
+dn: cn=fortune-257,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-257
+id: 257
+author: Maya Angelou
+description: There is something more -- the spirit, or the soul. I think that that quality encourages our courtesy and care and our minds. And mercy, and identity.
+
+dn: cn=fortune-290,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-290
+id: 290
+author: Bill Cosby
+description: You can turn painful situations around through laughter. If you can find humor in anything, even poverty, you can survive it.
+
+dn: cn=fortune-91,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-91
+id: 91
+author: Chuck Palahniuk - Fight Club
+description: Sticking feathers up your butt does not make you a chicken.
+
+dn: cn=fortune-92,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-92
+id: 92
+author: Chuck Palahniuk - Fight Club
+description: Time to stand up for what you believe in.
+
+dn: cn=fortune-78,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-78
+id: 78
+author: Chuck Palahniuk - Fight Club
+description: What do you want? Wanna go back to the shit job, fucking condo world, watching sitcoms? Fuck you, I won't do it.
+
+dn: cn=fortune-168,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-168
+id: 168
+author: Swedish Proverb
+description: Those who wish to sing, always find a song.
+
+dn: cn=fortune-41,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-41
+id: 41
+author: Daisaku Ikeda
+description: If we look at the world with a love of life, the world will reveal its beauty to us.
+
+dn: cn=fortune-88,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-88
+id: 88
+author: Chuck Palahniuk - Fight Club
+description: Hey, you created me...take some responsibility! (talking to himself about himself)
+
+dn: cn=fortune-115,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-115
+id: 115
+author: Maori Proverb
+description: Turn your face toward the sun and the shadows will fall behind you.
+
+dn: cn=fortune-226,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-226
+id: 226
+author: Mohandas Karamchand Gandhi
+description: The best way to find yourself is to lose yourself in the service of others.
+
+dn: cn=fortune-184,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-184
+id: 184
+author: Barry M. Goldwater
+description: I will offer a choice, not an echo.
+
+dn: cn=fortune-179,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-179
+id: 179
+author: Irish Proverb
+description: We're here for a reason. I believe a bit of the reason is to throw little torches out to lead people through the dark.
+
+dn: cn=fortune-72,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-72
+id: 72
+author: Chuck Palahniuk - Fight Club
+description: Reject the basic assumptions of civilization, especially the importance of material possessions.
+
+dn: cn=fortune-187,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-187
+id: 187
+author: Bonaro W. Overstreet
+description: Perhaps the most important thing we can undertake toward the reduction of fear is to make it easier for people to accept themselves, to like themselves.
+
+dn: cn=fortune-276,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-276
+id: 276
+author: Benjamin Franklin
+description: The best thing to give to your enemy is forgiveness; to an opponent, tolerance; to a friend, your heart; to your child, a good example; to a father, deference; to your mother, conduct that will make her proud of you; to yourself, respect; to all men, charity.
+
+dn: cn=fortune-256,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-256
+id: 256
+author: Dr. Leo Buscaglia
+description: It's not enough to have lived. We should be determined to live for something. May I suggest that it be creating joy for others, sharing what we have for the betterment of personkind, bringing hope to the lost and love to the lonely.
+
+dn: cn=fortune-40,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-40
+id: 40
+author: African Proverb
+description: When there is no enemy within, the enemies outside cannot hurt you.
+
+dn: cn=fortune-181,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-181
+id: 181
+author: Oscar Wilde
+description: Who, being loved, is poor?
+
+dn: cn=fortune-201,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-201
+id: 201
+author: J.R.R. Tolkien
+description: Nothing is so strong as gentleness. Nothing is so gentle as real strength.
+
+dn: cn=fortune-285,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-285
+id: 285
+author: Franklin D. Roosevelt
+description: Confidence...thrives on honesty, on honor, on the sacredness of obligations, on faithful protection and on unselfish performance. Without them it cannot live.
+
+dn: cn=fortune-183,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-183
+id: 183
+author: Peter F. Drucker
+description: The last of the human freedoms is to choose one's attitudes.
+
+dn: cn=fortune-77,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-77
+id: 77
+author: Chuck Palahniuk - Fight Club
+description: Man, I see in fight club the strongest and smartest men who've ever lived. I see all this potential, and I see squandering. God damn it, an entire generation pumping gas, waiting tables; slaves with white collars. Advertising has us chasing cars and clothes, working jobs we hate so we can buy shit we don't need. We're the middle children of history, man. No purpose or place. We have no Great War. No Great Depression. Our Great War's a spiritual war...our Great Depression is our lives. We've all been raised on television to believe that one day we'd all be millionaires, and movie gods, and rock stars. But we won't. And we're slowly learning that fact. And we're very, very pissed off.
+
+dn: cn=fortune-142,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-142
+id: 142
+author: Benjamin Franklin
+description: Energy and persistence conquer all things.
+
+dn: cn=fortune-279,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-279
+id: 279
+author: Roy Disney
+description: When your values are clear to you, making decisions becomes easier.
+
+dn: cn=fortune-202,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-202
+id: 202
+author: Saint Francis de Sales
+description: The real man smiles in trouble, gathers strength from distress, and grows brave by reflection.
+
+dn: cn=fortune-126,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-126
+id: 126
+author: Daisaku Ikeda
+description: The person who lives life fully, glowing with life's energy, is the person who lives a successful life.
+
+dn: cn=fortune-273,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-273
+id: 273
+author: John J. McCloy
+description: Humility leads to strength and not to weakness. It is the highest form of self-respect to admit mistakes and to make amends for them.
+
+dn: cn=fortune-35,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-35
+id: 35
+author: Thich Nhat Hanh
+description: Sometimes your joy is the source of your smile, but sometimes your smile can be the source of your joy.
+
+dn: cn=fortune-18,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-18
+id: 18
+author: Taoist proverb
+description: We cannot see our reflection in running water. It is only in still water that we can.
+
+dn: cn=fortune-254,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-254
+id: 254
+author: William E. Simon
+description: Infinitely more important than sharing one's material wealth is sharing the wealth of ourselves, our time and energy, our passion and commitment, and, above all, our love.
+
+dn: cn=fortune-68,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-68
+id: 68
+author: Bob Basso
+description: If it's not fun, you're not doing it right.
+
+dn: cn=fortune-26,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-26
+id: 26
+author: Charles W. Chestnutt
+description: Impossibilities are merely things which we have not yet learned.
+
+dn: cn=fortune-9,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-9
+id: 9
+author: Martin Luther King Jr.
+description: We must accept finite disappointment, but never lose infinite hope.
+
+dn: cn=fortune-217,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-217
+id: 217
+author: Mark Twain
+description: I can live for two months on a good compliment.
+
+dn: cn=fortune-17,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-17
+id: 17
+author: Anais Nin
+description: There is not one big cosmic meaning for all, there is only the meaning we each give to our life.
+
+dn: cn=fortune-244,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-244
+id: 244
+author: Ross Parmenter
+description: The need for devotion to something outside ourselves is even more profound than the need for companionship. If we are not to go to pieces or wither away, we must have some purpose in life; for no man can live for himself alone.
+
+dn: cn=fortune-55,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-55
+id: 55
+author: Doris Mortman
+description: Until you make peace with who you are, you will never be content with what you have.
+
+dn: cn=fortune-100,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-100
+id: 100
+author: Buddha
+description: Let yourself be open and life will be easier.
+
+dn: cn=fortune-261,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-261
+id: 261
+author: G. K. Chesterton
+description: Courage is almost a contradiction in terms: it means a strong desire to live taking the form of readiness to die.
+
+dn: cn=fortune-176,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-176
+id: 176
+author: Mary Ann Evans
+description: Men exist for the sake of one another. Teach them then or bear with them.
+
+dn: cn=fortune-21,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-21
+id: 21
+author: Chinese proverb
+description: One who asks a question is a fool for a minute; one who does not remains a fool forever.
+
+dn: cn=fortune-274,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-274
+id: 274
+author: William Penn
+description: Sense shines with a double luster when it is set in humility. An able and yet humble man is a jewel worth a kingdom.
+
+dn: cn=fortune-15,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-15
+id: 15
+author: Lao Tzu
+description: Silence is a source of great strength.
+
+dn: cn=fortune-39,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-39
+id: 39
+author: George Bernard Shaw
+description: We don't stop playing because we grow old; we grow old because we stop playing.
+
+dn: cn=fortune-70,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-70
+id: 70
+author: Chuck Palahniuk - Fight Club
+description: It's only after we've lost everything that we're free to do anything.
+
+dn: cn=fortune-156,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-156
+id: 156
+author: Yogi Bhajan
+description: You are very powerful, provided you know how powerful you are.
+
+dn: cn=fortune-204,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-204
+id: 204
+author: Scottish Proverb
+description: Were it not for hope the heart would break.
+
+dn: cn=fortune-265,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-265
+id: 265
+author: Dr. Leo Buscaglia
+description: Love yourself, accept yourself, forgive yourself, and be good to yourself, because without you the rest of us are without a source of many wonderful things.
+
+dn: cn=fortune-101,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-101
+id: 101
+author:: QW50b2luZSBkZSBTYWludC1FeHVww6lyeQ==
+description: As for the future, your task is not to foresee it but to enable it.
+
+dn: cn=fortune-102,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-102
+id: 102
+author: Helen Keller
+description: One can never consent to creep when one feels an impulse to soar.
+
+dn: cn=fortune-287,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-287
+id: 287
+author: Laozi
+description: Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.
+
+dn: cn=fortune-94,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-94
+id: 94
+author: Chuck Palahniuk - Fight Club
+description: This is your life, and it's ending one minute at a time.
+
+dn: cn=fortune-229,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-229
+id: 229
+author: Anatole France
+description: To accomplish great things, we must not only act, but also dream; not only plan, but also believe.
+
+dn: cn=fortune-259,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-259
+id: 259
+author: A. G. Trudeau
+description: Character is the total of thousands of small daily strivings to live up to the best that is in us.
+
+dn: cn=fortune-141,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-141
+id: 141
+author: Benjamin Franklin
+description: Who had deceived thee so often as thyself?
+
+dn: cn=fortune-167,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-167
+id: 167
+author: Seneca
+description: Luck is what happens when preparation meets opportunity.
+
+dn: cn=fortune-227,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-227
+id: 227
+author: Ralph Nichols
+description: The most basic of all human needs is the need to understand and be understood. The best way to understand people is to listen to them.
+
+dn: cn=fortune-258,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-258
+id: 258
+author: Dr. Thomas Fuller
+description: I place a high moral value on the way people behave. I find it repellent to have a lot, and to behave with anything other than courtesy in the old sense of the word -- politeness of the heart, a gentleness of the spirit.
+
+dn: cn=fortune-251,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-251
+id: 251
+author: Antoine de Sainte-Exupery
+description: Only he can understand what a farm is, what a country is, who shall have sacrificed part of himself to his farm or country, fought to save it, struggled to make it beautiful. Only then will the love of farm or country fill his heart.
+
+dn: cn=fortune-200,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-200
+id: 200
+author: Plato
+description: Good actions give strength to ourselves and inspire good actions in others.
+
+dn: cn=fortune-6,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-6
+id: 6
+author: Marianne Williamson
+description: Joy is what happens to us when we allow ourselves to recognize how good things really are.
+
+dn: cn=fortune-289,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-289
+id: 289
+author: Les Brown
+description: If you take responsibility for yourself you will develop a hunger to accomplish your dreams.
+
+dn: cn=fortune-189,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-189
+id: 189
+author: Dietrich Bonhoeffer
+description: Put your ear down close to your soul and listen hard.
+
+dn: cn=fortune-67,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-67
+id: 67
+author: Goethe
+description: Enjoy when you can, and endure when you must.
+
+dn: cn=fortune-84,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-84
+id: 84
+author: Chuck Palahniuk - Fight Club
+description: Without pain, without sacrifice, we would have nothing.
+
+dn: cn=fortune-296,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-296
+id: 296
+author: Orison Swett Marden
+description: Don't wait for extraordinary opportunities. Seize common occasions and make them great. Weak men wait for opportunities; strong men make them.
+
+dn: cn=fortune-260,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-260
+id: 260
+author: Keshavan Nair
+description: With courage you will dare to take risks, have the strength to be compassionate, and the wisdom to be humble. Courage is the foundation of integrity.
+
+dn: cn=fortune-159,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-159
+id: 159
+author: Thucydides
+description: The secret of happiness is freedom. The secret of freedom is courage.
+
+dn: cn=fortune-4,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-4
+id: 4
+author: Buddha
+description: What you are is what you have been. What you'll be is what you do now.
+
+dn: cn=fortune-103,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-103
+id: 103
+author: Albert Schweitzer
+description: Success is not the key to happiness. Happiness is the key to success.
+
+dn: cn=fortune-8,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-8
+id: 8
+author: Honore de Balzac
+description: When you doubt your power, you give power to your doubt.
+
+dn: cn=fortune-218,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-218
+id: 218
+author: John Adams
+description: It should be your care, therefore, and mine, to elevate the minds of our children and exalt their courage; to accelerate and animate their industry and activity; to excite in them an habitual contempt of meanness, abhorrence of injustice and inhumanity, and an ambition to excel in every capacity, faculty, and virtue.
+
+dn: cn=fortune-280,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-280
+id: 280
+author: Babe Ruth
+description: The way a team plays as a whole determines its success. You may have the greatest bunch of individual stars in the world, but if they don't play together, the club won't be worth a dime.
+
+dn: cn=fortune-169,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-169
+id: 169
+author: Mark Twain
+description: Twenty years from now you will be more disappointed by the things that you didn't do than by the ones you did do. So throw off the bowlines. Sail away from the safe harbor. Catch the trade winds in your sails. Explore. Dream. Discover.
+
+dn: cn=fortune-252,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-252
+id: 252
+author: Democritus
+description: The wise man belongs to all countries, for the home of a great soul is the whole world.
+
+dn: cn=fortune-242,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-242
+id: 242
+author: Laozi
+description: Therefore hold to the things which are reliable. Look to simplicity; embrace purity; Lessen the self; diminish desire.
+
+dn: cn=fortune-152,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-152
+id: 152
+author: Irish Blessing
+description: May your home always be too small to hold all your friends.
+
+dn: cn=fortune-164,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-164
+id: 164
+author: Buddha
+description: No matter how hard the past, you can always begin again.
+
+dn: cn=fortune-246,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-246
+id: 246
+author: Charles Dickens
+description: Whatever I have tried to do in life, I have tried with all my heart to do it well; whatever I have devoted myself to, I have devoted myself completely; in great aims and in small I have always thoroughly been in earnest.
+
+dn: cn=fortune-60,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-60
+id: 60
+author: Julia Soul
+description: If you are never scared, embarrassed, or hurt, it means you never take chances.
+
+dn: cn=fortune-148,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-148
+id: 148
+author: Eckhart Tolle
+description: Whatever you fight, you strengthen, and what you resist, persists.
+
+dn: cn=fortune-249,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-249
+id: 249
+author: Alfred Tennyson, 1st Baron Tennyson
+description: I am a part of all that I have met.
+
+dn: cn=fortune-172,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-172
+id: 172
+author: Ralph Waldo Emmerson
+description: Enthusiasm is the mother of effort, and without it nothing great was ever achieved.
+
+dn: cn=fortune-58,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-58
+id: 58
+author: Albert Einstein
+description: Knowledge and ego are directly related. The less knowledge, the greater the ego.
+
+dn: cn=fortune-130,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-130
+id: 130
+author: Pema Chodron
+description: Fear is a natural reaction to moving closer to the truth.
+
+dn: cn=fortune-206,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-206
+id: 206
+author: Hal Borland
+description: No winter lasts forever; no spring skips it's turn.
+
+dn: cn=fortune-194,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-194
+id: 194
+author: David Star Jordan
+description: Wisdom is knowing what to do next; virtue is doing it.
+
+dn: cn=fortune-190,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-190
+id: 190
+author: Anne Sexton
+description: Man is so made that when anything fires his soul, impossibilities vanish.
+
+dn: cn=fortune-24,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-24
+id: 24
+author: Mary Pickford
+description: If you have made mistakes, there is always another chance. You may have a fresh start any moment you choose.
+
+dn: cn=fortune-188,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-188
+id: 188
+author: Booker T. Washington
+description: Action springs not from thought, but from a readiness for responsibility.
+
+dn: cn=fortune-131,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-131
+id: 131
+author: Benjamin Franklin
+description: Never leave that till tomorrow which you can do today.
+
+dn: cn=fortune-154,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-154
+id: 154
+author: Michelle C. Ustaszeski
+description: Before someone's tomorrow has been taken away, cherish those you love, appreciate them today.
+
+dn: cn=fortune-238,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-238
+id: 238
+author: Mark Twain
+description: To be good is noble, but to teach others how to be good is nobler--and less trouble.
+
+dn: cn=fortune-49,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-49
+id: 49
+author: Eckhart Tolle
+description: The past has no power to stop you from being present now. Only your grievance about the past can do that.
+
+dn: cn=fortune-123,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-123
+id: 123
+author: Nietzsche
+description: History is endured only by strong personalities -- the weak ones are extinguished by it.
+
+dn: cn=fortune-214,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-214
+id: 214
+author: Ralph W. Sockman
+description: The test of courage comes when we are in the minority. The test of tolerance comes when we are in the majority.
+
+dn: cn=fortune-140,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-140
+id: 140
+author: Benjamin Franklin
+description: There are three things extremely hard: steel, a diamond, and to know one's self.
+
+dn: cn=fortune-149,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-149
+id: 149
+author: Lin Yutang
+description: 'I have done my best.' That is about all the philosophy of living one needs.
+
+dn: cn=fortune-145,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-145
+id: 145
+author: Eckhart Tolle
+description: Whatever the present moment contains, accept it as if you had chosen it. Always work with it, not against it.
+
+dn: cn=fortune-118,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-118
+id: 118
+author: Wayne Dyer
+description: Judgments prevent us from seeing the good that lies beyond appearances.
+
+dn: cn=fortune-57,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-57
+id: 57
+author: George Bernard Shaw (1856 - 1950)
+description: The power of accurate observation is commonly called cynicism by those who have not got it.
+
+dn: cn=fortune-124,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-124
+id: 124
+author: zynamics developer about a control flow graph
+description: Does it just look nice or is it correct?
+
+dn: cn=fortune-128,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-128
+id: 128
+author: C.C. Scott
+description: The human spirit is stronger than anything that can happen to it.
+
+dn: cn=fortune-11,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-11
+id: 11
+author: Sam Keen
+description: We come to love not by finding a perfect person, but by learning to see an imperfect person perfectly.
+
+dn: cn=fortune-44,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-44
+id: 44
+author: Jim Rohn
+description: Ideas can be life-changing. Sometimes all you need to open the door is just one more good idea.
+
+dn: cn=fortune-298,ou=Fortune,${LDAP_INIT_ORG_DN}
+objectClass: top
+objectClass: fortune
+cn: fortune-298
+id: 298
+author: Earl Nightingale
+description: A great attitude does much more than turn on the lights in our worlds; it seems to magically connect us to all sorts of serendipitous opportunities that were somehow absent before the change.
